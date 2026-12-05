@@ -1,6 +1,6 @@
 # Link in Bio (House of Om)
 
-Private repository. Client work for House of Om (houseofom.com), built through Invade Marketing. Shared on request only.
+Client work for House of Om (houseofom.com), built through Invade Marketing. Live at houseofom.com/links/.
 
 A WordPress plugin that replaces a paid link-in-bio service with a page on the client's own website (houseofom.com/links/). The marketing team edits it themselves, without wp-admin access.
 
