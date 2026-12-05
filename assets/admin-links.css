@@ -1,0 +1,98 @@
+/* wp-admin › Link in Bio › Links: the links editor in standard WordPress style.
+   Loaded after links.css and dashboard.css; everything is scoped to .homl-app--wpadmin. */
+.homl-app--wpadmin{--ui:#2271b1!important;--d-ink:#1d2327;--d-grey:#646970;--d-line:#dcdcde;--d-card:#fff;min-height:0;padding:0;margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;font-size:13px;line-height:1.5;color:#1d2327;background:transparent}
+.homl-app--wpadmin .homl-top,
+.homl-app--wpadmin .homl-setting--account,
+.homl-app--wpadmin .homl-only-front{display:none!important}
+.homl-app--wpadmin .homl-dash{max-width:none;margin:0}
+.homl-app--wpadmin .homl-dash > .notice{margin:5px 0 15px}
+
+/* Layout: tabs on top, editor left, phone preview right, Save under the editor */
+.homl-app--wpadmin .homl-shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"tabs tabs" "panels preview" "save preview";gap:0 24px;max-width:none;margin:0;padding:0 0 20px;align-items:start}
+.homl-app--wpadmin .homl-wp-tabs{grid-area:tabs;position:static;display:block;margin:0 0 20px;padding-top:0;background:none;border-bottom:1px solid #c3c4c7;backdrop-filter:none;overflow:visible}
+.homl-app--wpadmin .homl-wp-tabs .nav-tab{float:left;margin-bottom:-1px}
+.homl-app--wpadmin .homl-wp-tabs .nav-tab.is-off{color:#8c8f94}
+.homl-app--wpadmin .homl-wp-count{font-weight:400;color:#646970}
+.homl-app--wpadmin .homl-wp-tabs::after{content:"";display:table;clear:both}
+.homl-app--wpadmin .homl-panels{grid-area:panels;padding:0}
+.homl-app--wpadmin .homl-preview{grid-area:preview;position:sticky;top:46px;display:flex}
+
+/* Panels as standard WordPress boxes */
+.homl-app--wpadmin .homl-panel{background:#fff;border:1px solid #c3c4c7;border-radius:0;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:16px 20px 20px;gap:14px}
+.homl-app--wpadmin .homl-panel h2{font-family:inherit;font-size:1.3em;font-weight:600;line-height:1.4;margin:0;padding:0;color:#1d2327}
+.homl-app--wpadmin .homl-intro,.homl-app--wpadmin .homl-hint{font-size:13px;color:#646970;margin:0}
+.homl-app--wpadmin .homl-setting h3{font-size:14px;font-weight:600;margin:0}
+.homl-app--wpadmin label{font-size:13px;font-weight:600;color:#1d2327}
+.homl-app--wpadmin .homl-lbl{font-size:13px}
+
+/* Standard WordPress fields */
+.homl-app--wpadmin input[type=text],.homl-app--wpadmin select,.homl-app--wpadmin textarea{font-family:inherit;font-size:14px;font-weight:400;min-height:30px;padding:2px 8px;border:1px solid #8c8f94;border-radius:4px;background:#fff;color:#2c3338;box-shadow:none}
+.homl-app--wpadmin select{padding-right:24px}
+.homl-app--wpadmin input:focus,.homl-app--wpadmin select:focus,.homl-app--wpadmin textarea:focus{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;outline:2px solid transparent}
+.homl-app--wpadmin input.homl-inline{border-color:transparent;background:transparent;font-weight:600}
+.homl-app--wpadmin input.homl-inline:hover,.homl-app--wpadmin input.homl-inline:focus{border-color:#8c8f94;background:#fff}
+.homl-app--wpadmin .homl-prefix{border-color:#8c8f94;border-radius:4px}
+.homl-app--wpadmin .homl-prefix span{font-size:14px;padding:4px 2px 4px 8px}
+
+/* Buttons: WordPress .button styles win; only keep icon spacing */
+.homl-app--wpadmin .button.homl-btn2{display:inline-flex!important;align-items:center;gap:4px;color:#2271b1!important;font-weight:400}
+.homl-app--wpadmin .button.homl-btn2 .homl-ico{width:16px;height:16px}
+.homl-app--wpadmin .button.homl-btn2--quiet{color:#2271b1!important}
+
+/* "Show" as a normal checkbox */
+.homl-app--wpadmin .homl-switch-ui{display:none}
+.homl-app--wpadmin label.homl-switch{display:inline-flex;align-items:center;gap:4px;font-weight:400}
+.homl-app--wpadmin .homl-switch input{position:static;opacity:1;width:16px;height:16px;margin:0}
+.homl-app--wpadmin .homl-switch .homl-sr{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;font-size:13px;color:#50575e}
+
+/* Rows like a WordPress list */
+.homl-app--wpadmin .homl-rows{gap:0;border:1px solid #dcdcde;margin:0}
+.homl-app--wpadmin .homl-rows:empty{border:0}
+.homl-app--wpadmin .homl-row,.homl-app--wpadmin .homl-rows li{margin:0;border:0;border-bottom:1px solid #f0f0f1;border-radius:0;background:#fff}
+.homl-app--wpadmin .homl-row:last-child{border-bottom:0}
+.homl-app--wpadmin .homl-row:nth-child(odd){background:#f6f7f7}
+.homl-app--wpadmin .homl-row.is-open{box-shadow:inset 3px 0 0 #2271b1;background:#fff}
+.homl-app--wpadmin .homl-row--heading{background:#f0f6fc!important}
+.homl-app--wpadmin .homl-row-head{min-height:48px;padding:6px 10px 6px 4px}
+.homl-app--wpadmin .homl-row-sum strong{font-size:14px;color:#2271b1}
+.homl-app--wpadmin .homl-row-sum small{font-size:12px}
+.homl-app--wpadmin .homl-row-ico{width:34px;height:34px;flex-basis:34px;border-radius:4px;background:#f0f0f1;color:#50575e}
+.homl-app--wpadmin .homl-row-body{border-top:1px solid #f0f0f1;padding:14px 16px 16px 46px}
+.homl-app--wpadmin .homl-row-tools button,.homl-app--wpadmin .homl-chev,.homl-app--wpadmin .homl-handle{color:#50575e;border-radius:3px}
+.homl-app--wpadmin .homl-row-tools button:hover:not(:disabled),.homl-app--wpadmin .homl-chev:hover{background:#f0f0f1;color:#2271b1}
+.homl-app--wpadmin .homl-row-tools .homl-del:hover{color:#b32d2e!important;background:#fcf0f1!important}
+.homl-app--wpadmin .homl-empty{border-radius:0}
+.homl-app--wpadmin .homl-img-prev{border-radius:4px;border-color:#dcdcde}
+.homl-app--wpadmin .homl-img-prev.is-round{border-radius:50%}
+
+/* Theme cards and settings blocks */
+.homl-app--wpadmin .homl-theme-card{border-radius:4px;border-color:#c3c4c7}
+.homl-app--wpadmin .homl-theme-card:has(input:checked){border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+.homl-app--wpadmin .homl-setting{border-top-color:#f0f0f1}
+.homl-app--wpadmin .homl-seo-card{border-radius:4px}
+
+/* Save: under the editor, stays visible while scrolling, never under the preview */
+.homl-app--wpadmin .homl-savebar{grid-area:save;position:sticky;bottom:0;left:auto;right:auto;z-index:5;display:flex;justify-content:flex-start;align-items:center;gap:12px;margin-top:16px;padding:12px 0;background:#f0f0f1;border-top:1px solid #dcdcde;backdrop-filter:none}
+.homl-app--wpadmin .homl-save-state{font-size:13px}
+
+/* Phone preview */
+.homl-app--wpadmin .homl-preview-head strong{font-size:14px}
+.homl-app--wpadmin .homl-phone{max-width:340px;height:calc(100vh - 140px);min-height:480px;border-width:8px;border-radius:34px}
+
+/* Narrower screens: preview opens with the Preview button (same as the team's dashboard) */
+@media (max-width:1280px){
+	.homl-app--wpadmin .homl-shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "panels" "save"}
+	.homl-app--wpadmin .homl-preview{display:none;position:fixed;inset:0;top:0;z-index:100000}
+	.homl-app--wpadmin .homl-only-narrow{display:inline-flex!important}
+}
+@media (max-width:782px){
+	.homl-app--wpadmin .homl-wp-tabs{display:flex;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #c3c4c7}
+	.homl-app--wpadmin .homl-wp-tabs .nav-tab{float:none;flex:0 0 auto}
+	.homl-app--wpadmin .homl-row-body{padding:12px}
+	.homl-app--wpadmin .homl-panel{padding:12px}
+}
+/* Native checkbox (always shows the tick), and the Preview button only when the preview is hidden */
+.homl-app--wpadmin .homl-switch input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;accent-color:#2271b1;border:0;box-shadow:none}
+.homl-app--wpadmin .homl-switch input[type=checkbox]::before{content:none!important}
+.homl-app--wpadmin .button.homl-only-narrow{display:none!important}
+@media (max-width:1280px){.homl-app--wpadmin .button.homl-only-narrow{display:inline-flex!important}}

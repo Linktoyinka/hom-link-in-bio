@@ -1,0 +1,175 @@
+/* House of Om · Link in bio page. Fonts from houseofom.com; colours come from the theme classes below. */
+@font-face{font-family:"Bagnard";font-weight:400;font-display:swap;src:url(https://houseofom.com/wp-content/uploads/2026/02/Bagnard.ttf) format("truetype")}
+
+/* ---------- Themes ----------
+   --page     outside the card          --card / --card-line   the card
+   --ink      name                      --text2                locations, footer
+   --accent   line under the name, headings
+   --btn-bg / --btn-ink / --btn-line / --btn-icon   normal buttons
+   --promo-bg / --promo-ink / --promo-line / --promo-icon   promotion buttons
+   --cta / --cta-ink / --cta-hover   Help button (and the dashboard Save button)
+   --logo-bg  round image background    --soc-bg / --soc-ink / --soc-line   social icons
+   --ui       dashboard accents (switches, tab icons, links)
+   --radius   button corners */
+:root,.homl-t-sanctuary{
+	--page:#f9f6f0;--card:#fffdf9;--card-line:#e7e1d6;--shadow:rgba(85,107,77,.08);
+	--ink:#212121;--text2:#6a6666;--accent:#a85a2c;
+	--btn-bg:#fff;--btn-ink:#212121;--btn-line:#e7e1d6;--btn-icon:#556b4d;--btn-hover:#62826b;
+	--promo-bg:#f1f5ef;--promo-ink:#212121;--promo-line:#62826b;--promo-icon:#556b4d;
+	--cta:#ff704e;--cta-ink:#fff;--cta-hover:#e85a3c;
+	--logo-bg:#556b4d;--soc-bg:#fff;--soc-ink:#556b4d;--soc-line:#e7e1d6;
+	--ui:#62826b;--radius:8px;
+}
+/* From the House of Om Bangkok Linktree: terracotta card, cream buttons, deep brown text. */
+.homl-t-bangkok{
+	--page:#80482f;--card:#925238;--card-line:rgba(255,245,232,.14);--shadow:rgba(40,12,6,.25);
+	--ink:#fff5e8;--text2:rgba(255,245,232,.78);--accent:#ffd9b0;
+	--btn-bg:#fff5e8;--btn-ink:#60211a;--btn-line:#fff5e8;--btn-icon:#925238;--btn-hover:#fff;
+	--promo-bg:#ffe3c4;--promo-ink:#60211a;--promo-line:#ffe3c4;--promo-icon:#925238;
+	--cta:#60211a;--cta-ink:#fff5e8;--cta-hover:#4a1813;
+	--logo-bg:#60211a;--soc-bg:transparent;--soc-ink:#fff5e8;--soc-line:rgba(255,245,232,.45);
+	--ui:#925238;--radius:16px;
+}
+/* Mix: Sanctuary's light cream page with Bangkok's terracotta accents, green Help button. */
+.homl-t-clay{
+	--page:#f3e8db;--card:#fffaf3;--card-line:#ecdccb;--shadow:rgba(146,82,56,.1);
+	--ink:#3b2a22;--text2:#7d6558;--accent:#925238;
+	--btn-bg:#fff;--btn-ink:#3b2a22;--btn-line:#ecdccb;--btn-icon:#925238;--btn-hover:#c98a6a;
+	--promo-bg:#f8e7db;--promo-ink:#60211a;--promo-line:#c98a6a;--promo-icon:#925238;
+	--cta:#556b4d;--cta-ink:#fff;--cta-hover:#45593e;
+	--logo-bg:#925238;--soc-bg:#fff;--soc-ink:#925238;--soc-line:#ecdccb;
+	--ui:#925238;--radius:16px;
+}
+/* Mix: Bangkok's dark layout in House of Om green, cream buttons, terracotta Help button. */
+.homl-t-forest{
+	--page:#3b4c36;--card:#556b4d;--card-line:rgba(255,245,232,.14);--shadow:rgba(20,28,18,.3);
+	--ink:#fff5e8;--text2:rgba(255,245,232,.8);--accent:#f2c49c;
+	--btn-bg:#fff5e8;--btn-ink:#2f3d2b;--btn-line:#fff5e8;--btn-icon:#556b4d;--btn-hover:#fff;
+	--promo-bg:#f6e2cc;--promo-ink:#60211a;--promo-line:#f6e2cc;--promo-icon:#925238;
+	--cta:#c4622d;--cta-ink:#fff;--cta-hover:#a8511f;
+	--logo-bg:#2f3d2b;--soc-bg:transparent;--soc-ink:#fff5e8;--soc-line:rgba(255,245,232,.45);
+	--ui:#556b4d;--radius:16px;
+}
+/* Mix: light sand page with filled terracotta pill buttons and a green Help button. */
+.homl-t-sand{
+	--page:#efe2d2;--card:#fbf3e9;--card-line:#e6d3bf;--shadow:rgba(96,33,26,.1);
+	--ink:#60211a;--text2:#8a5a48;--accent:#556b4d;
+	--btn-bg:#925238;--btn-ink:#fff5e8;--btn-line:#925238;--btn-icon:#ffe3c4;--btn-hover:#7c4430;
+	--promo-bg:#60211a;--promo-ink:#fff5e8;--promo-line:#60211a;--promo-icon:#ffd9b0;
+	--cta:#556b4d;--cta-ink:#fff;--cta-hover:#45593e;
+	--logo-bg:#925238;--soc-bg:#fff8ef;--soc-ink:#925238;--soc-line:#e6d3bf;
+	--ui:#925238;--radius:999px;
+}
+
+/* ---------- Page ---------- */
+html,body.homl-body{margin:0;padding:0;background:var(--page)!important;color:var(--ink)}
+body.homl-body{font-family:"Inter",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.homl,.homl *{box-sizing:border-box}
+
+.homl{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;padding:28px 16px 40px}
+.homl-card{position:relative;width:100%;max-width:580px;background:var(--card);border:1px solid var(--card-line);border-radius:28px;padding:60px 28px 24px;box-shadow:0 10px 40px var(--shadow)}
+
+.homl-share{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--soc-line);background:var(--soc-bg);color:var(--soc-ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.homl-share:hover{border-color:var(--soc-ink)}
+
+.homl-head{text-align:center;margin-bottom:26px}
+.homl-logo{width:124px;height:124px;margin:0 auto 18px;border-radius:50%;background:var(--logo-bg);display:grid;place-items:center;overflow:hidden}
+.homl-logo img{width:78px;height:auto;display:block}
+.homl-logo.is-photo img{width:100%;height:100%;object-fit:cover}
+.homl-title{font-family:"Bagnard",Georgia,serif!important;font-weight:400!important;font-size:40px!important;line-height:1.1!important;margin:0 0 10px!important;color:var(--ink)!important;letter-spacing:0}
+.homl-sub{margin:0 0 8px;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.homl-loc{margin:0;color:var(--text2);font-size:16px;line-height:1.5}
+
+.homl-body-secs{display:flex;flex-direction:column;gap:22px}
+.homl-sec{display:flex;flex-direction:column;gap:14px;margin:0}
+.homl-heading{font-family:"Inter",Arial,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)!important;text-align:center;margin:8px 0 0!important;line-height:1.4!important}
+
+.homl-btn{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;background:var(--btn-bg);border:1px solid var(--btn-line);border-radius:var(--radius);color:var(--btn-ink)!important;text-decoration:none!important;font-size:16px;font-weight:600;line-height:1.3;transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}
+.homl-btn:hover{border-color:var(--btn-hover);box-shadow:0 4px 14px var(--shadow);transform:translateY(-1px)}
+.homl-btn:focus-visible,.homl-soc:focus-visible,.homl-share:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.homl-label{flex:1;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.homl-note{font-size:13px;font-weight:500;opacity:.72;line-height:1.35}
+.homl-lead{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;color:var(--btn-icon)}
+.homl-thumb{width:44px;height:44px;border-radius:calc(min(var(--radius),22px) - 2px);object-fit:cover;display:block}
+
+.homl-thumb--default{display:grid;place-items:center;background:var(--logo-bg)}
+.homl-thumb--default img{width:72%;height:auto;display:block}
+/* Tickets & events: bigger poster thumbnails */
+.homl-btn--ticket{min-height:76px}
+.homl-btn--ticket .homl-lead{flex-basis:56px;width:56px;height:56px}
+.homl-btn--ticket .homl-thumb{width:56px;height:56px}
+.homl-btn--promo{background:var(--promo-bg);border-color:var(--promo-line);color:var(--promo-ink)!important}
+.homl-btn--promo .homl-lead{color:var(--promo-icon)}
+.homl-btn--promo:hover{border-color:var(--promo-ink)}
+.homl-help{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)!important}
+.homl-help .homl-lead{color:var(--cta-ink)}
+.homl-help:hover{background:var(--cta-hover);border-color:var(--cta-hover)}
+
+.homl-sec.homl-social{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:12px}
+.homl-soc{width:56px;height:56px;border-radius:50%;border:1px solid var(--soc-line);background:var(--soc-bg);display:grid;place-items:center;color:var(--soc-ink)!important;transition:border-color .15s}
+.homl-soc:hover{border-color:var(--soc-ink)}
+
+.homl-photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:rgba(0,0,0,.06)}
+.homl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.homl-foot{text-align:center;color:var(--text2);font-size:12px;margin:18px 0 0}
+
+.homl-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#212121;color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;z-index:10}
+.homl-toast[hidden]{display:none}
+
+@media (max-width:520px){
+	.homl{padding:0}
+	.homl-card{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100dvh;padding:60px 20px 24px}
+	.homl-title{font-size:36px!important}
+	body.homl-body:not(.homl-app){background:var(--card)!important}
+}
+@media (prefers-reduced-motion:reduce){.homl-btn{transition:none}.homl-btn:hover{transform:none}}
+
+/* ---------- ⋮ share button on every item ---------- */
+.homl-item{position:relative;display:block}
+.homl-more{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--btn-ink);opacity:.6;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,opacity .15s}
+.homl-more:hover,.homl-more:focus-visible{opacity:1;background:rgba(0,0,0,.07)}
+.homl-more:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.homl-item--promo .homl-more{color:var(--promo-ink)}
+.homl-item--help .homl-more{color:var(--cta-ink)}
+.homl-item--help .homl-more:hover{background:rgba(255,255,255,.18)}
+.homl-item--ticket .homl-more{right:12px}
+
+/* ---------- Share popup (bottom sheet on phones, centred on wider screens) ---------- */
+html.homl-locked,html.homl-locked body{overflow:hidden}
+.homl-sheet{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Inter",Arial,sans-serif}
+.homl-sheet[hidden]{display:none}
+.homl-sheet-backdrop{position:absolute;inset:0;background:rgba(20,18,15,.55);opacity:0;transition:opacity .2s}
+.homl-sheet-panel{position:relative;width:100%;max-width:420px;background:#fff;color:#212121;border-radius:24px;padding:18px 20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:translateY(16px) scale(.98);opacity:0;transition:transform .22s ease,opacity .22s ease;max-height:calc(100vh - 40px);overflow:auto}
+.homl-sheet.is-open .homl-sheet-backdrop{opacity:1}
+.homl-sheet.is-open .homl-sheet-panel{transform:none;opacity:1}
+.homl-sheet-head{display:flex;align-items:center;justify-content:center;position:relative;min-height:40px;margin-bottom:14px}
+.homl-sheet-title{margin:0!important;font-size:17px!important;font-weight:700!important;line-height:1.3!important;color:#212121!important}
+.homl-sheet-x{position:absolute;right:-6px;top:0;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#212121;display:grid;place-items:center;cursor:pointer;padding:0}
+.homl-sheet-x:hover{background:#f1efea}
+.homl-sheet-x:focus-visible,.homl-copy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.homl-share-card{background:var(--card);color:var(--ink);border:1px solid var(--card-line);border-radius:20px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.homl-share-img{width:120px;height:120px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.06);margin-bottom:8px;display:grid;place-items:center}
+.homl-share-img img{width:100%;height:100%;object-fit:cover;display:block}
+.homl-share-img.is-round{border-radius:50%;background:var(--logo-bg)}
+.homl-share-img .homl-thumb--default{border-radius:0}
+.homl-share-img .homl-thumb--default img{width:62%;height:auto;object-fit:contain}
+.homl-share-name{margin:0!important;font-family:"Bagnard",Georgia,serif;font-size:24px!important;line-height:1.2!important;color:var(--ink)!important}
+.homl-share-host{margin:0!important;font-size:14px;font-weight:600;color:var(--text2)!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.homl-share-note{margin:4px 0 0!important;font-size:14px;line-height:1.45;color:var(--text2)!important}
+
+.homl-copy-row{display:flex;gap:8px;margin-top:16px}
+.homl-copy-row input{flex:1;min-width:0;font:inherit;font-size:14px;padding:0 12px;height:48px;border:1px solid #ddd6ca;border-radius:12px;background:#faf8f4;color:#4a4a4a}
+.homl-copy-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--cta);color:var(--cta-ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
+.homl-copy-btn:hover{background:var(--cta-hover)}
+.homl-copy-btn.is-done{background:#3f7d4f;color:#fff}
+
+@media (max-width:520px){
+	.homl-sheet{align-items:flex-end;padding:0}
+	.homl-sheet-panel{max-width:none;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;max-height:92vh}
+	.homl-sheet.is-open .homl-sheet-panel{transform:none}
+	.homl-share-img{width:104px;height:104px}
+}
+@media (prefers-reduced-motion:reduce){.homl-sheet-panel,.homl-sheet-backdrop{transition:none}}
+.homl-share-img .homl-thumb--default{width:100%;height:100%}
