@@ -17,13 +17,31 @@ function homl_view_dashboard() {
 		return;
 	}
 
+	// "All pages": the list of pages (and, for people who can manage pages, add / delete / Bin / team access).
+	if ( isset( $_GET['view'] ) && 'pages' === $_GET['view'] ) {
+		homl_view_pages_screen();
+		return;
+	}
+
+	// Each page has its own dashboard: people only open the pages they were given.
+	if ( ! homl_can_edit_page() ) {
+		if ( homl_my_pages() ) {
+			wp_safe_redirect( homl_home_dash() );
+			exit;
+		}
+		homl_shell_start( 'No access' );
+		echo '<div class="homl-auth"><h1>No access</h1><p class="homl-muted">This account cannot edit this link page. Ask an admin to give you access.</p><p><a href="' . esc_url( wp_logout_url( homl_url( 'login' ) ) ) . '">Sign out</a></p></div>';
+		homl_shell_end();
+		return;
+	}
+
 	$admin  = current_user_can( 'manage_options' );
 	$notice = '';
 	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 		$ok     = isset( $_POST['homl_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['homl_nonce'] ), 'homl_save' );
 		$action = isset( $_POST['homl_action'] ) ? sanitize_key( $_POST['homl_action'] ) : 'save';
 
-		if ( in_array( $action, array( 'slug_check', 'setup' ), true ) ) {
+		if ( in_array( $action, array( 'slug_check', 'setup' ), true ) && 'main' === homl_pid() ) {
 			if ( ! $admin ) {
 				wp_send_json_error( array( 'message' => 'Only administrators can do this.' ), 403 );
 			}
@@ -39,8 +57,8 @@ function homl_view_dashboard() {
 		}
 	}
 
-	// First run (or "Run setup again"): admins see the setup screen.
-	if ( $admin && ( ( homl_setup_pending() && ! isset( $_GET['skip_setup'] ) ) || isset( $_GET['setup'] ) ) ) {
+	// First run (or "Run setup again"): admins see the setup screen. Only for the first page; others are set up when added.
+	if ( $admin && 'main' === homl_pid() && ( ( homl_setup_pending() && ! isset( $_GET['skip_setup'] ) ) || isset( $_GET['setup'] ) ) ) {
 		homl_shell_start( 'Set up your link page', true );
 		echo homl_setup_html( homl_get(), '' ); // escaped inside.
 		homl_shell_end( array( homl_asset_url( 'setup.js' ) ) );
@@ -50,6 +68,52 @@ function homl_view_dashboard() {
 	homl_shell_start( 'Links dashboard', true );
 	echo homl_dashboard_html( homl_get(), $admin, isset( $_GET['saved'] ) ? 'saved' : $notice ); // escaped inside.
 	homl_shell_end( array( homl_asset_url( 'dashboard.js' ), homl_asset_url( 'setup.js' ) ) );
+}
+
+/** "All pages" in the dashboard (front end): Link managers never see wp-admin, so they manage pages here. */
+function homl_view_pages_screen() {
+	$back = add_query_arg( 'view', 'pages', homl_url( 'dash' ) );
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+		$ok = isset( $_POST['homl_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['homl_nonce'] ), 'homl_save' );
+		$n  = homl_pages_post( $ok ); // answers the address check itself.
+		set_transient( 'homl_notice_' . get_current_user_id(), $n, 120 );
+		// After a page is deleted or its address changes, this dashboard's own address may be gone: go to one that exists.
+		$to = homl_page_exists( homl_pid() ) ? add_query_arg( 'view', 'pages', homl_url( 'dash' ) ) : add_query_arg( 'view', 'pages', homl_home_dash() );
+		wp_safe_redirect( $to . ( $n[2] ? '#' . $n[2] : '' ) );
+		exit;
+	}
+	if ( ! homl_can_manage_pages() && count( homl_my_pages() ) < 2 && ! homl_can_edit_page() ) {
+		wp_safe_redirect( homl_home_dash() );
+		exit;
+	}
+	if ( homl_can_manage_pages() ) {
+		homl_clean_bin();
+	}
+	$notice = get_transient( 'homl_notice_' . get_current_user_id() );
+	delete_transient( 'homl_notice_' . get_current_user_id() );
+	homl_shell_start( 'Link pages', true );
+	?>
+	<link rel="stylesheet" href="<?php echo esc_url( homl_asset_url( 'pages.css' ) ); ?>">
+	<div class="homl-dash homl-dash--pages">
+		<header class="homl-top">
+			<div class="homl-brand">
+				<span class="homl-brand-mark"><img src="<?php echo esc_url( homl_default_logo() ); ?>" alt=""></span>
+				<span><strong>Link pages</strong><small><?php echo esc_html( wp_get_current_user()->display_name ); ?></small></span>
+			</div>
+			<nav class="homl-top-nav">
+				<?php if ( homl_can_edit_page() ) : ?>
+					<a class="homl-btn2 homl-btn2--quiet homl-top-link" href="<?php echo esc_url( homl_url( 'dash' ) ); ?>" aria-label="Back to <?php echo esc_attr( homl_page_name() ); ?>" title="Back to <?php echo esc_attr( homl_page_name() ); ?>"><?php echo homl_icon( 'up', 18 ); ?><span>Back to <?php echo esc_html( homl_page_name() ); ?></span></a>
+				<?php endif; ?>
+				<a class="homl-btn2 homl-btn2--quiet homl-top-link" href="<?php echo esc_url( wp_logout_url( add_query_arg( 'loggedout', '1', homl_url( 'login' ) ) ) ); ?>" aria-label="Sign out" title="Sign out"><?php echo homl_icon( 'logout', 18 ); ?><span>Sign out</span></a>
+			</nav>
+		</header>
+		<main class="homl-pages-shell">
+			<h1>Link pages</h1>
+			<?php echo homl_pages_html( $back, false, is_array( $notice ) ? $notice : array() ); // escaped inside. ?>
+		</main>
+	</div>
+	<?php
+	homl_shell_end();
 }
 
 /**
@@ -78,7 +142,7 @@ function homl_dashboard_post( $ok, $admin, $back ) {
 		$new['slug'] = $old['slug']; // the address is changed in wp-admin › Link in Bio › Settings only.
 	}
 	$new['updated'] = time();
-	update_option( HOML_OPT, $new );
+	update_option( homl_opt_name(), $new );
 	homl_purge_page( array( home_url( '/' . $new['slug'] . '/' ) ) );
 	$tab = isset( $_POST['homl_tab'] ) ? sanitize_key( $_POST['homl_tab'] ) : '';
 	$to  = add_query_arg( 'saved', '1', $back ? $back : home_url( '/' . $new['slug'] . '-dashboard/' ) );
@@ -417,9 +481,12 @@ function homl_dashboard_html( $d, $admin, $notice, $action_url = '' ) {
 	<header class="homl-top">
 		<div class="homl-brand">
 			<span class="homl-brand-mark"><img src="<?php echo esc_url( homl_default_logo() ); ?>" alt=""></span>
-			<span><strong>Link in Bio</strong><small><?php echo esc_html( wp_get_current_user()->display_name ); ?></small></span>
+			<span><strong><?php echo esc_html( count( homl_pages() ) > 1 ? homl_page_name() . ' page' : 'Link in Bio' ); ?></strong><small><?php echo esc_html( wp_get_current_user()->display_name ); ?></small></span>
 		</div>
 		<nav class="homl-top-nav">
+			<?php if ( empty( $GLOBALS['homl_wp'] ) && ( homl_can_manage_pages() || count( homl_my_pages() ) > 1 ) ) : ?>
+				<a class="homl-btn2 homl-btn2--quiet homl-top-link" href="<?php echo esc_url( add_query_arg( 'view', 'pages', homl_url( 'dash' ) ) ); ?>" aria-label="All pages" title="All pages"><?php echo homl_icon( 'layout', 18 ); ?><span>All pages</span></a>
+			<?php endif; ?>
 			<button type="button" class="homl-btn2 homl-only-narrow" data-open-preview><?php echo homl_icon( 'eye', 18 ); ?> Preview</button>
 			<a class="homl-btn2 homl-btn2--quiet homl-top-link" href="<?php echo esc_url( $page ); ?>" target="_blank" rel="noopener" aria-label="View page" title="View page"><?php echo homl_icon( 'link', 18 ); ?><span>View page</span></a>
 			<a class="homl-btn2 homl-btn2--quiet homl-top-link" href="<?php echo esc_url( wp_logout_url( add_query_arg( 'loggedout', '1', homl_url( 'login' ) ) ) ); ?>" aria-label="Sign out" title="Sign out"><?php echo homl_icon( 'logout', 18 ); ?><span>Sign out</span></a>
@@ -597,8 +664,8 @@ function homl_dashboard_html( $d, $admin, $notice, $action_url = '' ) {
 					<div class="homl-img-actions"><button type="button" class="homl-btn2" data-copy="<?php echo esc_attr( $bio ); ?>">Copy link</button></div>
 				</div>
 
-				<?php if ( $admin ) : ?>
-				<p class="homl-hint homl-only-front">Page address, tracking and team access are in wp-admin › Link in Bio › Settings.</p>
+				<?php if ( homl_can_manage_pages() ) : ?>
+				<p class="homl-hint homl-only-front">Page addresses, new pages and who can edit each page: <a href="<?php echo esc_url( add_query_arg( 'view', 'pages', homl_url( 'dash' ) ) ); ?>">All pages</a>.<?php echo $admin ? ' Tracking: wp-admin › Link in Bio › Settings.' : ''; ?></p>
 				<?php endif; ?>
 			</section>
 		</div>

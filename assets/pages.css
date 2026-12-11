@@ -1,0 +1,71 @@
+/* Link pages screen: wp-admin › Link in Bio › Link pages, and "All pages" in the dashboard. */
+.homl-pages [hidden]{display:none!important}
+.homl-pages{max-width:980px;display:flex;flex-direction:column;gap:22px}
+.homl-pages .homl-intro{margin:0;color:#6a6666;font-size:14px}
+.homl-pages-shell{max-width:1028px;margin:0 auto;padding:28px 24px 80px}
+.homl-pages-shell h1{font-family:"Bagnard",Georgia,serif;font-weight:400;font-size:34px;margin:0 0 14px;line-height:1.1}
+.homl-pages-notice{margin:0!important}
+
+.homl-page-list{display:flex;flex-direction:column;gap:12px}
+.homl-page-card{background:#fff;border:1px solid #e2ddd3;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
+.homl-page-card:target{border-color:var(--ui,#62826b);box-shadow:0 0 0 2px rgba(98,130,107,.15)}
+.homl-page-main{display:flex;gap:14px;align-items:center;min-width:0}
+.homl-page-swatch{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--page);display:grid;place-items:center;border:1px solid rgba(0,0,0,.08)}
+.homl-page-swatch span{width:22px;height:22px;border-radius:50%;background:var(--logo-bg);box-shadow:0 0 0 4px var(--btn-bg)}
+.homl-page-text{min-width:0}
+.homl-page-text h3{margin:0 0 2px!important;font-size:17px!important;line-height:1.3!important;padding:0!important}
+.homl-page-text p{margin:0!important;overflow-wrap:anywhere}
+.homl-page-text a{font-weight:600}
+.homl-page-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.homl-page-actions .homl-primary{min-height:40px;padding:0 18px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.homl-page-form{display:flex;flex-direction:column;gap:10px;border-top:1px solid #ece7de;padding-top:14px}
+.homl-page-form p{margin:0}
+.homl-page-form--danger{background:#fdf6f4;border:1px solid #f0d4cd;border-radius:10px;padding:14px}
+.homl-danger{color:#a3321f!important}
+.homl-danger-btn{background:#a3321f!important;border-color:#a3321f!important;color:#fff!important}
+.homl-danger-btn:disabled{opacity:.45;cursor:not-allowed}
+.homl-pages .homl-hint.is-ok{color:#2f6b3a}
+.homl-pages .homl-hint.is-bad{color:#a3321f}
+
+.homl-pages-block{background:#fff;border:1px solid #e2ddd3;border-radius:12px;padding:18px;scroll-margin-top:90px}
+.homl-pages-block h3{margin:0 0 4px!important;font-size:17px!important;padding:0!important}
+.homl-pages-block form{display:flex;flex-direction:column;gap:12px}
+.homl-pages-block form p{margin:0}
+
+.homl-prefix{display:flex;align-items:stretch;border:1px solid #d9d2c5;border-radius:8px;overflow:hidden;background:#fff}
+.homl-prefix > span{display:flex;align-items:center;padding:0 10px;background:#f3efe8;color:#6a6666;font-weight:500;font-size:14px;white-space:nowrap;border-right:1px solid #d9d2c5}
+.homl-prefix input[type=text]{border:0!important;border-radius:0!important;min-width:0;flex:1;box-shadow:none!important}
+
+.homl-team-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.homl-team{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+.homl-team th,.homl-team td{text-align:center;padding:10px 8px;border-bottom:1px solid #ece7de;vertical-align:middle}
+.homl-team thead th{font-size:13px;font-weight:600;color:#3d3a36}
+.homl-team tbody th{text-align:left;font-weight:600}
+.homl-team tbody th small{display:block;font-weight:400;color:#6a6666;font-size:12px}
+.homl-tick{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer;margin:0}
+.homl-tick input{width:20px;height:20px;margin:0;accent-color:var(--ui,#62826b)}
+
+.homl-bin{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.homl-bin li{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border:1px solid #ece7de;border-radius:10px;padding:10px 12px}
+.homl-bin-actions{display:flex;gap:8px}
+.homl-bin-actions form{margin:0}
+
+/* wp-admin */
+.homl-pages--wp{margin-top:12px}
+.homl-pages--wp .homl-page-card,.homl-pages--wp .homl-pages-block{border-color:#c3c4c7;border-radius:4px}
+.homl-pages--wp label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.homl-pages--wp .homl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.homl-pages--wp input[type=text],.homl-pages--wp select{width:100%;max-width:none}
+.homl-pages--wp .homl-prefix{border-color:#8c8f94;border-radius:4px}
+.homl-pages--wp .homl-prefix > span{border-color:#8c8f94;background:#f6f7f7}
+.homl-pages--wp .homl-hint{margin:0;color:#646970;font-size:13px}
+.homl-pages--wp .homl-team{border:0}
+.homl-pages--wp .homl-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.homl-admin-back{margin:8px 0 0}
+.homl-admin-back a{text-decoration:none}
+
+@media (max-width:600px){
+	.homl-pages-shell{padding:18px 14px 60px}
+	.homl-page-card{padding:14px}
+	.homl-page-actions > *{flex:1 1 auto;justify-content:center}
+}

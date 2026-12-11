@@ -38,8 +38,9 @@ function homl_view_page() {
 <link rel="icon" href="<?php echo esc_url( get_site_icon_url( 64 ) ? get_site_icon_url( 64 ) : homl_default_logo() ); ?>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://houseofom.com/wp-content/uploads/2026/02/Bagnard.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<?php $homl_fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700' . ( 'bangkok' === homl_theme( $d ) ? '&family=DM+Sans:wght@400;500;600;700' : '' ) . '&display=swap'; ?>
+<link rel="stylesheet" href="<?php echo esc_url( $homl_fonts ); ?>" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="<?php echo esc_url( $homl_fonts ); ?>"></noscript>
 <style id="hom-links-css"><?php echo $css; // our own stylesheet file. ?></style>
 <?php echo 'custom' === homl_theme( $d ) ? homl_custom_style( $d ) : ''; // sanitized colours. ?>
 <?php echo $track['head']; // built from sanitized IDs. ?>

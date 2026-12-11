@@ -181,9 +181,10 @@ function homl_defaults() {
 	);
 }
 
-function homl_get() {
+/** A page's links and look ($id = page id; default: the page of this request). */
+function homl_get( $id = null ) {
 	$d   = homl_defaults();
-	$opt = get_option( HOML_OPT );
+	$opt = get_option( homl_opt_name( $id ) );
 	if ( ! is_array( $opt ) || ! isset( $opt['profile'] ) ) {
 		return $d; // nothing saved yet (or the 1.0 format).
 	}
@@ -223,11 +224,14 @@ function homl_seo( $d ) {
 	return array( 'title' => $title, 'description' => $desc, 'image' => $image );
 }
 
-function homl_slugs() {
-	$opt  = get_option( HOML_OPT );
-	$base = is_array( $opt ) && ! empty( $opt['slug'] ) ? sanitize_title( $opt['slug'] ) : 'links';
+/** A page's three addresses: the page, its sign-in and its dashboard. */
+function homl_slugs( $id = null ) {
+	$id   = null === $id ? homl_pid() : (string) $id;
+	$opt  = get_option( homl_opt_name( $id ) );
+	$fall = 'main' === $id ? 'links' : 'links-' . $id;
+	$base = is_array( $opt ) && ! empty( $opt['slug'] ) ? sanitize_title( $opt['slug'] ) : $fall;
 	if ( '' === $base ) {
-		$base = 'links';
+		$base = $fall;
 	}
 	return array(
 		'page'  => $base,
@@ -236,9 +240,23 @@ function homl_slugs() {
 	);
 }
 
-function homl_url( $which = 'page' ) {
-	$s = homl_slugs();
+function homl_url( $which = 'page', $id = null ) {
+	$s = homl_slugs( $id );
 	return home_url( '/' . $s[ $which ] . '/' );
+}
+
+/** Every address in use by a page (live or in the Bin): address => page id. */
+function homl_all_slugs( $except = '' ) {
+	$out = array();
+	foreach ( homl_all_pages() as $id => $p ) {
+		if ( (string) $id === (string) $except ) {
+			continue;
+		}
+		foreach ( homl_slugs( $id ) as $s ) {
+			$out[ $s ] = $id;
+		}
+	}
+	return $out;
 }
 
 function homl_asset_url( $file ) {
