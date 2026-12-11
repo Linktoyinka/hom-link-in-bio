@@ -277,6 +277,9 @@ function homl_delete_page( $id, $typed ) {
 	if ( ! isset( $live[ $id ] ) ) {
 		return new WP_Error( 'missing', 'That page no longer exists.' );
 	}
+	if ( 'main' === (string) $id ) {
+		return new WP_Error( 'main', 'The first page (' . $live[ $id ]['name'] . ') can\'t be deleted. Rename or move it instead.' );
+	}
 	if ( count( $live ) < 2 ) {
 		return new WP_Error( 'last', 'This is the only page, so it can\'t be deleted.' );
 	}
@@ -347,6 +350,11 @@ function homl_save_team( $post, $by_admin ) {
 		}
 		$row  = isset( $post['team'][ $u->ID ] ) && is_array( $post['team'][ $u->ID ] ) ? $post['team'][ $u->ID ] : array();
 		$want = array();
+		if ( user_can( $u, HOML_PAGES_CAP ) ) {
+			// They can edit every page and their boxes are disabled (not sent): list every page, so turning
+			// the switch off below leaves them with their pages instead of none.
+			$row['pages'] = array_keys( $live );
+		}
 		foreach ( isset( $row['pages'] ) ? (array) $row['pages'] : array() as $pid ) {
 			$pid = (string) $pid;
 			if ( isset( $live[ $pid ] ) ) {
@@ -490,7 +498,7 @@ function homl_pages_html( $action_url, $wp, $notice = array() ) {
 						<button type="button" class="<?php echo esc_attr( $btnq ); ?>" data-copy="<?php echo esc_attr( $bio ); ?>" title="Link for the Instagram bio (counts visits as Instagram)">Copy bio link</button>
 						<?php if ( $manage ) : ?>
 							<button type="button" class="<?php echo esc_attr( $btnq ); ?>" data-reveal="edit-<?php echo esc_attr( $id ); ?>" aria-expanded="false">Rename or move</button>
-							<button type="button" class="<?php echo esc_attr( $btnq ); ?> homl-danger" data-reveal="del-<?php echo esc_attr( $id ); ?>" aria-expanded="false"<?php echo count( $all ) < 2 ? ' disabled title="The only page can\'t be deleted"' : ''; ?>>Delete</button>
+							<button type="button" class="<?php echo esc_attr( $btnq ); ?> homl-danger" data-reveal="del-<?php echo esc_attr( $id ); ?>" aria-expanded="false"<?php echo 'main' === (string) $id ? ' disabled title="The first page can\'t be deleted"' : ( count( $all ) < 2 ? ' disabled title="The only page can\'t be deleted"' : '' ); ?>>Delete</button>
 						<?php endif; ?>
 					</div>
 					<?php if ( $manage ) : ?>
@@ -508,7 +516,7 @@ function homl_pages_html( $action_url, $wp, $notice = array() ) {
 							<p class="homl-hint">The name is for the team only. Changing the address breaks the old link: update the Instagram bio and anything else that points to it.</p>
 							<p><button type="submit" class="<?php echo esc_attr( $prim ); ?>">Save</button></p>
 						</form>
-						<?php if ( count( $all ) > 1 ) : ?>
+						<?php if ( count( $all ) > 1 && 'main' !== (string) $id ) : ?>
 						<form method="post" action="<?php echo esc_url( $action_url ); ?>" class="homl-page-form homl-page-form--danger" id="del-<?php echo esc_attr( $id ); ?>" hidden data-delete-form>
 							<?php echo $field(); // phpcs:ignore ?>
 							<input type="hidden" name="homl_action" value="page_delete">
