@@ -1,4 +1,5 @@
 /* Link pages screen: wp-admin › Link in Bio › Link pages, and "All pages" in the dashboard. */
+.homl-pages [hidden]{display:none!important}
 .homl-pages{max-width:980px;display:flex;flex-direction:column;gap:22px}
 .homl-pages .homl-intro{margin:0;color:#6a6666;font-size:14px}
 .homl-pages-shell{max-width:1028px;margin:0 auto;padding:28px 24px 80px}
