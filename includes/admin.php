@@ -25,7 +25,14 @@ add_filter( 'submenu_file', function ( $file ) {
 // wp-admin › Link in Bio pages work on the page named in ?pid= (default: the first page).
 add_action( 'admin_init', function () {
 	if ( isset( $_GET['page'] ) && 0 === strpos( (string) $_GET['page'], 'hom-links' ) ) {
-		homl_set_pid( isset( $_GET['pid'] ) ? sanitize_key( $_GET['pid'] ) : 'main' );
+		$pid = isset( $_GET['pid'] ) ? sanitize_key( $_GET['pid'] ) : 'main';
+		if ( 'hom-links-edit' === $_GET['page'] && ! homl_page_exists( $pid ) ) {
+			// Deleted or moved to the Bin since this tab was opened: never fall back to (and save over) another page.
+			set_transient( 'homl_notice_' . get_current_user_id(), array( 'err', 'That page was deleted or is in the Bin, so nothing was saved.', 'bin' ), 120 );
+			wp_safe_redirect( admin_url( 'admin.php?page=hom-links' ) );
+			exit;
+		}
+		homl_set_pid( $pid );
 	}
 }, 1 );
 
@@ -122,6 +129,9 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	wp_enqueue_style( 'hom-links-page', homl_asset_url( 'links.css' ), array(), null );
 	wp_enqueue_style( 'hom-links-dash', homl_asset_url( 'dashboard.css' ), array( 'hom-links-page' ), null );
 	wp_enqueue_style( 'hom-links-admin-links', homl_asset_url( 'admin-links.css' ), array( 'hom-links-dash' ), null );
+	if ( 'bangkok' === homl_theme( homl_get() ) ) {
+		wp_enqueue_style( 'hom-links-dmsans', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap', array(), null ); // the preview uses the page's own font.
+	}
 	wp_enqueue_script( 'hom-links-dash', homl_asset_url( 'dashboard.js' ), array(), null, true );
 	wp_enqueue_script( 'hom-links-setup', homl_asset_url( 'setup.js' ), array(), null, true );
 } );
