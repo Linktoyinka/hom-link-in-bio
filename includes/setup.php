@@ -19,18 +19,26 @@ function homl_reserved_slugs() {
  * custom addresses, Rank Math redirects and WordPress' own addresses.
  * Returns array( 'ok' => bool, 'message' => string ).
  */
-function homl_slug_status( $slug ) {
+function homl_slug_status( $slug, $for = null ) {
 	global $wpdb;
 	$slug = sanitize_title( $slug );
 	if ( strlen( $slug ) < 2 || strlen( $slug ) > 40 ) {
 		return array( 'ok' => false, 'message' => 'Use 2 to 40 letters, numbers or dashes.' );
 	}
-	$current = homl_slugs();
+	// $for = the page the address is for ('' = a new page): its own addresses are fine, other pages' are taken.
+	$for     = null === $for ? homl_pid() : (string) $for;
+	$current = '' === $for ? array() : homl_slugs( $for );
+	$others  = homl_all_slugs( $for );
+	$pages   = homl_all_pages();
 	foreach ( array( $slug, $slug . '-login', $slug . '-dashboard' ) as $s ) {
 		if ( in_array( $s, $current, true ) ) {
 			continue; // already ours.
 		}
 		$what = $s === $slug ? 'This address' : preg_replace( '#^https?://#', '', home_url( '/' ) ) . $s . ' (used for the sign-in or dashboard)';
+		if ( isset( $others[ $s ] ) ) {
+			$p = $pages[ $others[ $s ] ];
+			return array( 'ok' => false, 'message' => $what . ' is used by the link page "' . $p['name'] . '"' . ( empty( $p['deleted'] ) ? '' : ' (in the Bin)' ) . '.' );
+		}
 		if ( in_array( $s, homl_reserved_slugs(), true ) ) {
 			return array( 'ok' => false, 'message' => $what . ' is reserved by WordPress.' );
 		}
@@ -67,7 +75,7 @@ function homl_slug_status( $slug ) {
 	return array( 'ok' => true, 'message' => preg_replace( '#^https?://#', '', home_url( '/' ) ) . $slug . ' is free.' );
 }
 
-function homl_slug_suggestions( $slug, $max = 3 ) {
+function homl_slug_suggestions( $slug, $max = 3, $for = null ) {
 	$base  = sanitize_title( $slug );
 	$cands = array( 'links', 'link', 'bio', 'link-in-bio', 'linkinbio', 'ig', 'instagram', 'om-links', 'hom-links', 'connect', 'start-here' );
 	if ( $base ) {
@@ -75,7 +83,7 @@ function homl_slug_suggestions( $slug, $max = 3 ) {
 	}
 	$out = array();
 	foreach ( array_unique( $cands ) as $c ) {
-		if ( $c !== $base && homl_slug_status( $c )['ok'] ) {
+		if ( $c !== $base && homl_slug_status( $c, $for )['ok'] ) {
 			$out[] = $c;
 		}
 		if ( count( $out ) >= $max ) {
@@ -247,7 +255,7 @@ function homl_setup_action( $action, $ok ) {
 			$d['custom'] = homl_clean_colors( $post['custom'] );
 		}
 		$d['updated'] = time();
-		update_option( HOML_OPT, $d );
+		update_option( homl_opt_name(), $d );
 		delete_option( 'homl_setup' );
 		update_option( 'homl_flush', 1 );
 		homl_purge_page( array( home_url( '/' . $old . '/' ), home_url( '/' . $slug . '/' ) ) );
