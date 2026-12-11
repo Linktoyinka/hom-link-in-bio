@@ -407,7 +407,7 @@ function homl_pages_post( $ok ) {
 			if ( is_wp_error( $r ) ) {
 				return array( 'err', $r->get_error_message(), 'add' );
 			}
-			return array( 'ok', '"' . homl_page_name( $r ) . '" is live at ' . preg_replace( '#^https?://#', '', homl_url( 'page', $r ) ) . '. Open its dashboard to add the links.', 'page-' . $r );
+			return array( 'ok', '"' . homl_page_name( $r ) . '" is live at ' . preg_replace( '#^https?://#', '', homl_url( 'page', $r ) ) . '. ' . ( ! empty( $post['from'] ) ? 'It starts with a copy of the links; change them in its dashboard.' : 'Open its dashboard to add the links.' ), 'page-' . $r );
 		case 'page_edit':
 			$r = homl_edit_page( $id, isset( $post['name'] ) ? $post['name'] : '', isset( $post['slug'] ) ? $post['slug'] : '' );
 			return is_wp_error( $r ) ? array( 'err', $r->get_error_message(), 'page-' . $id ) : array( 'ok', 'Saved "' . homl_page_name( $r ) . '".', 'page-' . $r );
