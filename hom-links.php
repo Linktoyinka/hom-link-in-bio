@@ -42,6 +42,7 @@ function homl_activate() {
 	if ( false === get_option( HOML_OPT ) ) {
 		add_option( HOML_OPT, homl_defaults() );
 		update_option( 'homl_setup', 'pending' ); // first install: admins see the setup screen.
+		add_option( 'homl_bangkok_seed', 'skip', '', false ); // the Bangkok page is only added to sites upgrading from 1.x.
 	}
 	update_option( 'homl_flush', 1 );
 }
@@ -253,7 +254,7 @@ function homl_shell_start( $title, $app = false ) {
 <meta name="robots" content="noindex, nofollow">
 <title><?php echo esc_html( $title . ( count( homl_pages() ) > 1 ? ' · ' . homl_page_name() : '' ) ); ?> · House of Om</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700<?php echo 'bangkok' === homl_theme( homl_get() ) ? '&family=DM+Sans:wght@400;500;600;700' : ''; ?>&display=swap">
 <link rel="stylesheet" href="<?php echo esc_url( homl_asset_url( 'links.css' ) ); ?>">
 <link rel="stylesheet" href="<?php echo esc_url( homl_asset_url( 'dashboard.css' ) ); ?>">
 <?php echo homl_custom_style( homl_get() ); // sanitized colours. ?>
